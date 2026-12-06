@@ -102,16 +102,55 @@
     var yLabel = el("text", { x: 18, y: MAP_H / 2, "text-anchor": "middle", "font-size": 14, fill: "#6e7480", transform: "rotate(-90 18 " + MAP_H / 2 + ")" }, svg);
     yLabel.textContent = "月收入估算（对数刻度）";
 
-    // 数据点
+    // 数据点：同坐标分组，组内按索引散开；标签贪心避让
+    var groups = {};
     filtered().forEach(function (o) {
-      var j = jitter(o.id);
-      var x = xPos(o.difficulty) + j.dx;
-      var y = yPos(o.incomeMax) + j.dy;
+      var key = o.difficulty + "|" + o.incomeMax;
+      (groups[key] = groups[key] || []).push(o);
+    });
+
+    var placedBoxes = [];
+    function boxHit(b, boxes) {
+      for (var i = 0; i < boxes.length; i++) {
+        var p = boxes[i];
+        if (b.x < p.x + p.w && b.x + b.w > p.x && b.y < p.y + p.h && b.y + b.h > p.y) return true;
+      }
+      return false;
+    }
+
+    // 第一遍：算出全部圆点位置，先把所有圆点盒子登记进去
+    var dots = [];
+    Object.keys(groups).forEach(function (key) {
+      var group = groups[key];
+      group.forEach(function (o, i) {
+        var n = group.length;
+        var dx = n > 1 ? ((i % 3) - 1) * 26 : jitter(o.id).dx;
+        var dy = n > 1 ? (i - (n - 1) / 2) * 22 : jitter(o.id).dy;
+        var x = xPos(o.difficulty) + dx;
+        var y = yPos(o.incomeMax) + dy;
+        dots.push({ o: o, x: x, y: y });
+        placedBoxes.push({ x: x - 9, y: y - 9, w: 18, h: 18 });
+      });
+    });
+
+    // 第二遍：画圆点，标签做贪心避让（悬停/键盘聚焦时显示被避让的标签）
+    dots.forEach(function (d) {
+      var o = d.o, x = d.x, y = d.y;
       var g = el("g", { class: "dot", role: "button", tabindex: "0", "aria-label": o.name + "，月收入" + incomeText(o), "data-id": o.id }, svg);
+      var title = el("title", {}, g);
+      title.textContent = o.name + " · ￥" + incomeText(o) + "/月";
       el("circle", { class: "halo", cx: x, cy: y, r: 14, fill: "none", stroke: "transparent" }, g);
       el("circle", { class: "core", cx: x, cy: y, r: 8, fill: catColors[o.category] || "#666", stroke: "#fffdf7", "stroke-width": 2 }, g);
-      var label = el("text", { x: x, y: y - 13, "text-anchor": "middle", "font-size": 12, fill: "#3c414c" }, g);
+
+      var lw = o.name.length * 13 + 10;
+      var lb = { x: x - lw / 2, y: y - 32, w: lw, h: 16 };
+      var hit = boxHit(lb, placedBoxes);
+      var label = el("text", {
+        x: x, y: y - 18, "text-anchor": "middle", "font-size": 12,
+        fill: "#3c414c", class: hit ? "label label-hidden" : "label",
+      }, g);
       label.textContent = o.name;
+      if (!hit) placedBoxes.push(lb);
 
       g.addEventListener("click", function () { openDetail(o.id); });
       g.addEventListener("keydown", function (e) {
@@ -233,6 +272,7 @@
     $("#btn-map").setAttribute("aria-pressed", String(v === "map"));
     $("#btn-list").setAttribute("aria-pressed", String(v === "list"));
     if (v === "map") { drawMap(); markSelected(); }
+    else drawList();
     try { localStorage.setItem("fl-view", v); } catch (e) {}
   }
 

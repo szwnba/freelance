@@ -195,6 +195,12 @@ main {
 
 .dot { cursor: pointer; }
 
+.dot .label { transition: opacity .15s ease; }
+
+.dot .label-hidden { opacity: 0; }
+
+.dot:hover .label-hidden, .dot:focus-visible .label-hidden { opacity: 1; }
+
 .dot circle.core { transition: r .15s ease; }
 
 .dot:hover circle.core, .dot:focus-visible circle.core { r: 11; }
