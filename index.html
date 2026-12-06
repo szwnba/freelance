@@ -3,127 +3,90 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>支棱网 · 普通中年人的赚钱路径全景图</title>
-<meta name="description" content="支棱网：给 35-50 岁中年人的一张出路地图。27 条真实赚钱路径，按入行难度与年净收入潜力排布，每条都有适合谁、怎么入行、真实收入与风险拆解。先站稳，再往上走。">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect x='1' y='1' width='34' height='34' rx='9' fill='%231F2421'/%3E%3Cpath d='M18 26V13M11.5 18.5 18 11.5 24.5 18.5' stroke='white' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M10 28.5H26' stroke='%23E7A93E' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="description" content="Freelance 谋生路径地图：按入行难度与月收入整理普通人可上手的职业与副业，每天 20:00 自动采集更新。">
+<title>Freelance · 谋生路径地图</title>
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b45309'/%3E%3Ctext x='16' y='22' font-size='17' font-family='Georgia' font-weight='bold' fill='%23fffdf7' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
 </head>
 <body>
 
-<nav class="nav">
-  <div class="nav-inner">
-    <a href="index.html" class="brand">
-      <svg class="logo" viewBox="0 0 36 36" aria-hidden="true">
-        <rect x="1" y="1" width="34" height="34" rx="9" fill="#1F2421"/>
-        <path d="M18 26V13" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
-        <path d="M11.5 18.5 18 11.5 24.5 18.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M10 28.5H26" stroke="#E7A93E" stroke-width="3" stroke-linecap="round"/>
-      </svg>
-      <div class="brand-text">
-        <div class="name">支棱网</div>
-        <div class="domain">ZHILENG · 中年人的出路地图</div>
-      </div>
-    </a>
-    <div class="nav-links">
-      <a href="index.html#map">全景图</a>
-      <a href="index.html#quads">四个区域</a>
-      <a href="index.html#essay">写在地图之外</a>
-      <a href="about.html">关于开发者</a>
-    </div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="./">Free<em>l</em>ance</a>
+    <span class="tagline">谋生路径地图 · 每天更新的职业百科</span>
+    <nav class="topnav" aria-label="站内导航">
+      <a href="#explore">探索</a>
+      <a href="#about">关于</a>
+    </nav>
   </div>
-</nav>
+</header>
 
-<!-- 首屏：全景图 -->
-<section class="hero" id="map">
-  <div class="hero-head">
-    <div class="hero-title">
-      <span class="kicker">支棱地图 · ZHILENG MAP</span>
-      <h1>普通中年人的<br>赚钱路径全景图</h1>
-      <div class="hero-sub">27 条真实路径，用两把尺子量清楚：<b>有多难入行</b> × <b>一年能落袋多少</b>。点击任意一条，看完整拆解。</div>
-    </div>
-    <div class="ref-box">
-      <div class="t">看图前，先记住三条线</div>
-      <div>• <b>生存线</b>：月到手 3,000，先让家里不断粮</div>
-      <div>• <b>体面线</b>：年入 15 万，撑起日常与尊严</div>
-      <div>• <b>跃迁线</b>：年入 30 万+，得靠手艺或资源</div>
+<main>
+  <section class="hero" id="explore">
+    <h1>找到你的下一碗饭</h1>
+    <span class="count" id="count"></span>
+  </section>
+  <p class="lede">按「入行难度 × 月收入」两个维度，把普通人够得着的谋生路径摆到一张图上。点开任何一条，看清门槛、成本、收入区间和从业者提醒。数据每天 20:00 自动采集补充。</p>
+
+  <div class="controls">
+    <input type="search" id="search" placeholder="搜索职业、关键词…" aria-label="搜索职业">
+    <div class="chips" id="chips" role="group" aria-label="按分类筛选"></div>
+    <div class="viewtoggle" role="group" aria-label="切换视图">
+      <button id="btn-map" type="button" aria-pressed="true">地图</button>
+      <button id="btn-list" type="button" aria-pressed="false">列表</button>
     </div>
   </div>
 
-  <div class="map-wrap">
-    <div id="map-host"></div>
-
-    <div class="legend">
-      <div class="item"><span class="sw" style="background:#DE8B33"></span>平台零工 · 体力活</div>
-      <div class="item"><span class="sw" style="background:#2F7E5D"></span>手艺 · 民生服务</div>
-      <div class="item"><span class="sw" style="background:#3D6BA6"></span>商贸 · 跨境</div>
-      <div class="item"><span class="sw" style="background:#97724A"></span>实体 · 摆摊</div>
-      <div class="item"><span class="sw" style="background:#8265A8"></span>流量 · 顾问</div>
-      <div class="item"><span class="key line"></span>分界线 / 参考线</div>
-      <div class="item"><span class="sw" style="background:#fff;border:3px solid #2F7E5D;box-sizing:border-box"></span>关键节点</div>
+  <section id="map-view" aria-label="路径地图视图">
+    <div class="mapwrap">
+      <svg id="map-svg" role="img" aria-label="职业路径散点地图，横轴入行难度，纵轴月收入"></svg>
     </div>
+    <p class="map-hint">点击圆点查看路径详情 · 圆点颜色代表分类 · 虚线为收入参考线</p>
+  </section>
 
-    <div class="foot-note">
-      图中收入为公开资料与从业者访谈的区间估算，难度为编辑评分（0-100），仅作择业参考，不构成投资建议。<br>
-      支棱网原创整理 · 地图与文字内容持续修订，欢迎同龄人交流指正。
+  <section id="list-view" hidden aria-label="路径列表视图">
+    <div class="cards" id="cards"></div>
+    <p class="empty" id="empty" hidden>没有匹配的路径，换个关键词试试。</p>
+  </section>
+
+  <section class="about" id="about">
+    <h2>关于 Freelance</h2>
+    <p>Freelance 是一张持续更新的谋生路径地图：我们用统一的字段（入行难度、启动成本、月收入区间、上手周期、适合人群）整理普通人可以实际着手的职业与副业方向。</p>
+    <p>数据有两个来源：编辑团队的种子整理，以及每天晚上 8 点的自动采集——只收集公开信息中的客观事实，全部用我们自己的话重新撰写，并标注来源。</p>
+    <p id="disclaimer-text"></p>
+  </section>
+</main>
+
+<dialog class="detail" id="detail" aria-labelledby="d-name">
+  <div class="detail-head">
+    <span class="cat-tag" id="d-cat"></span>
+    <h2 id="d-name"></h2>
+    <button class="detail-close" id="detail-close" type="button" aria-label="关闭详情">✕</button>
+  </div>
+  <div class="detail-body">
+    <div class="factgrid">
+      <div class="fact"><div class="k">月收入估算</div><div class="v" id="d-income"></div></div>
+      <div class="fact"><div class="k">启动成本</div><div class="v" id="d-cost"></div></div>
+      <div class="fact"><div class="k">上手周期</div><div class="v" id="d-weeks"></div></div>
+      <div class="fact"><div class="k">资质要求</div><div class="v" id="d-cert" hidden>需持证/备案</div></div>
     </div>
+    <h4>适合谁</h4>
+    <p id="d-fit"></p>
+    <h4>路径拆解</h4>
+    <p id="d-summary"></p>
+    <h4>从业者提醒</h4>
+    <p id="d-tips"></p>
+    <div class="detail-src" id="d-src"></div>
   </div>
-</section>
-
-<!-- 四区域速览 -->
-<section class="quad-cards" id="quads">
-  <div class="q-card I">
-    <div class="num">I</div>
-    <h3>体力换钱区</h3>
-    <p>外卖、跑腿、代拿、搬运——注册就能干，来钱快。但每一分都是体力堆出来的，只适合做跳板，不适合做归宿。</p>
-  </div>
-  <div class="q-card II">
-    <div class="num">II</div>
-    <h3>技能跃迁区</h3>
-    <p>月嫂、维修、跨境、外贸 SOHO——要考证、要经验、要资源，起步慢半拍，但收入天花板明显高一截。</p>
-  </div>
-  <div class="q-card III">
-    <div class="num">III</div>
-    <h3>现金流托底区</h3>
-    <p>保安、保洁、快递、网约车、家政——先让家里这个月不断粮。不丢人，但也别在这里停下来。</p>
-  </div>
-  <div class="q-card IV">
-    <div class="num">IV</div>
-    <h3>重资产高危区</h3>
-    <p>加盟奶茶、盘店、新手重仓带货——投入大、回本慢、同质化狠。积蓄最容易打水漂的地方，看懂再决定。</p>
-  </div>
-</section>
-
-<!-- 写在地图之外 -->
-<section class="essay" id="essay">
-  <h2>写在地图之外：几句实在话</h2>
-  <p class="lead">这个年纪没了工作，最难熬的往往不是钱包见底，而是<span class="pin">心乱</span>。心一乱，就容易别人说什么赚钱就冲什么：今天报课学剪辑，明天跟风去摆摊——钱没挣到，本金先没了。</p>
-  <p>所以有了这张地图。27 条路径，不新、不炫，都是普通人真能上手的活。我们只用两把尺子量它们：有多难入行，一年大概能落袋多少。你先找到自己站的位置，再决定往哪走。</p>
-
-  <h2>第一步，先活下来</h2>
-  <p>别嫌零工不体面。保安、快递、网约车、家政，这些活的意义不是"干一辈子"，而是让这个月的房贷、孩子的学费有着落。<span class="pin">人只有先站稳，才谈得上选择。</span></p>
-
-  <h2>第二步，往"有积累"的方向挪</h2>
-  <p>纯体力的活，干一年和干五年差别不大；手艺和资源型的活，时间会站在你这边。月嫂、水电、维修要考证，跨境、外贸要懂供应链——门槛看着麻烦，恰恰是把大多数人挡在外面的东西。给自己 3-6 个月，往地图右上方挪一格。</p>
-
-  <h2>第三步，把"坑"拉黑</h2>
-  <p>凡是先让你掏一大笔钱的"机会"——加盟费、囤货、天价课、保证回本的店——先默认它是坑，再慢慢证明它不是。你这个年纪的本钱，亏一次，可能就没有第二次了。</p>
-
-  <blockquote>中年不是终点，是换一种打法的起点。</blockquote>
-
-  <p>别等风口，也别和别人比。今天就做一件小事：在地图上点一条你够得着的路径，看完它的"第一步"，然后去执行。</p>
-
-  <div class="cta-row">
-    <a class="btn" href="index.html#map">回到地图，选一条开始</a>
-  </div>
-</section>
+</dialog>
 
 <footer>
-  <div class="slogan">"你过去那头型呢？你得支棱起来呀！" <small>——《马大帅》</small></div>
-  <div>支棱网 ZHILENG · 给不服输的中年人　|　<a href="about.html">关于开发者</a>　|　内容为原创整理，收入为公开资料估算，仅供参考</div>
+  <div id="disclaimer-footer"></div>
+  <div>数据更新：<span class="updatetime" id="updated"></span> · <span id="schedule"></span></div>
+  <div>© 2026 Freelance</div>
 </footer>
 
-<div id="tooltip"></div>
 <script src="assets/js/data.js"></script>
-<script src="assets/js/map.js"></script>
+<script src="assets/js/app.js"></script>
 </body>
 </html>
