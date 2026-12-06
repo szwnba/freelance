@@ -1,0 +1,4 @@
+# 抓取过程日志，不属于镜像内容
+mirror.log
+.DS_Store
+Thumbs.db
