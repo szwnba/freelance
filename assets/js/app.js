@@ -250,7 +250,6 @@
     $("#schedule").textContent = SITE_META.updateSchedule;
     $("#disclaimer-text").textContent = "免责声明：" + SITE_META.disclaimer;
     $("#disclaimer-footer").textContent = SITE_META.disclaimer;
-    $("#site-title").textContent = SITE_META.siteName + " · " + SITE_META.tagline;
     document.title = SITE_META.siteName + " · " + SITE_META.tagline;
     drawChips();
 
