@@ -135,6 +135,17 @@ const out =
 
 writeFileSync(DATA_FILE, out, "utf8");
 
+// 数据变了就递增 index.html 里的版本号，避免访客拿到缓存的旧数据
+const INDEX_FILE = new URL("../index.html", import.meta.url);
+let html = readFileSync(INDEX_FILE, "utf8");
+const vMatch = html.match(/data\.js\?v=(\d+)/);
+if (vMatch) {
+  const next = Number(vMatch[1]) + 1;
+  html = html.replace(/data\.js\?v=\d+/, "data.js?v=" + next);
+  writeFileSync(INDEX_FILE, html, "utf8");
+  console.log("✓ index.html 数据版本号 → v" + next);
+}
+
 console.log(`✓ 新增 ${added.length} 条：${added.join("、")}`);
 console.log(`✓ 全库现有 ${list.length} 条，updatedAt = ${meta.updatedAt}`);
 skipped.forEach((s) => console.log("  – " + s));
