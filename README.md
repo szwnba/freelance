@@ -14,10 +14,11 @@
 
 使用开源逆向工具 [REA（morluto/rea）](https://github.com/morluto/rea) 对镜像做静态分析，结论：
 
-- 纯静态站点，无任何外部依赖：2 个 HTML 页面 + 1 个 CSS + 2 个 JS，合计约 92 KB
+- 纯静态站点，无任何外部依赖：3 个 HTML 页面 + 1 个 CSS + 3 个 JS，合计约 100 KB
 - `assets/js/data.js`：路径数据文件（数据驱动渲染）
-- `assets/js/map.js`：交互地图渲染逻辑
-- 2 个 JS 文件完整解析（2832 个 AST 节点，0 解析失败），无 `fetch`/`XMLHttpRequest` 网络请求，无框架痕迹
+- `assets/js/map.js`：主页交互地图渲染逻辑
+- `assets/js/detail.js`：详情页渲染逻辑
+- JS 文件完整解析（0 解析失败），无 `fetch`/`XMLHttpRequest` 网络请求，无框架痕迹
 - 首页无外部 CDN 引用，整站自包含，可完全离线运行
 
 ## 文件清单
@@ -25,10 +26,12 @@
 | 文件 | 说明 |
 |---|---|
 | `index.html` | 主页（交互式路径地图） |
+| `detail.html` | 路径详情页（`?id=<路径ID>`） |
 | `about.html` | 关于页 |
 | `assets/css/style.css` | 样式 |
 | `assets/js/data.js` | 路径数据 |
-| `assets/js/map.js` | 地图渲染逻辑 |
+| `assets/js/map.js` | 主页地图渲染逻辑 |
+| `assets/js/detail.js` | 详情页渲染逻辑 |
 
 ## 本地预览
 
